@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "askdocs"
+version = "0.1.0"
+description = "Búsqueda local en documentos y código, con citas por página y línea."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.26", "pypdf>=6.10.2", "httpx>=0.28,<1"]
+
+[project.optional-dependencies]
+fastembed = ["fastembed>=0.6,<1"]
+st = ["sentence-transformers>=3,<6"]
+dev = ["pytest>=8.4,<10", "ruff>=0.13,<1", "mypy>=1.15,<2"]
+
+[project.scripts]
+askdocs = "askdocs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["askdocs*"]
+
+[tool.setuptools.package-data]
+askdocs = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib --strict-config --strict-markers"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "scripts"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
